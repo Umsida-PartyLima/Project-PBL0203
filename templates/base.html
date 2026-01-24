@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ title if title else "PBL0203" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title">PBL0203 – Dataset Viewer</div>
+        <div class="brand-sub">Flask • Kaggle dataset gallery</div>
+      </div>
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/pbl0203">/pbl0203</a>
+      </nav>
+    </header>
+
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      <div>Made for PBL0203 (Flask).</div>
+    </footer>
+  </div>
+</body>
+</html>

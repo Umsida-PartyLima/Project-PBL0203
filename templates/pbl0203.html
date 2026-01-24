@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% set title = "PBL0203" %}
+
+{% block content %}
+  <section class="card">
+    <h1>AI Art vs Human Art (Kaggle)</h1>
+    <p class="muted">
+      Dataset directory: <code>{{ dataset_dir }}</code>
+    </p>
+
+    {% if total == 0 %}
+      <div class="warn">
+        Dataset belum terbaca. Pastikan folder dataset sudah ada dan berisi subfolder label (mis. AI/Human).
+      </div>
+    {% endif %}
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">{{ total }}</div>
+        <div class="stat-label">Total gambar (filter aktif)</div>
+      </div>
+      {% for l in labels %}
+      <div class="stat">
+        <div class="stat-num">{{ label_counts.get(l, 0) }}</div>
+        <div class="stat-label">{{ l }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card">
+    <form class="controls" method="get" action="/pbl0203">
+      <label>
+        Label:
+        <select name="label">
+          <option value="all" {{ "selected" if current_label == "all" else "" }}>All</option>
+          {% for l in labels %}
+            <option value="{{ l|lower }}" {{ "selected" if current_label == l|lower else "" }}>
+              {{ l }}
+            </option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>
+        Page size:
+        <select name="page_size">
+          {% for s in [12, 24, 36, 48, 60] %}
+            <option value="{{ s }}" {{ "selected" if page_size == s else "" }}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <input type="hidden" name="page" value="1" />
+      <button type="submit">Terapkan</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="pager">
+      <div>
+        Page <strong>{{ page }}</strong> / {{ max_page }}
+      </div>
+      <div class="pager-links">
+        {% set q_label = current_label %}
+        {% set q_size = page_size %}
+        <a class="{{ 'disabled' if page <= 1 else '' }}"
+           href="/pbl0203?label={{ q_label }}&page_size={{ q_size }}&page={{ page - 1 }}">Prev</a>
+
+        <a class="{{ 'disabled' if page >= max_page else '' }}"
+           href="/pbl0203?label={{ q_label }}&page_size={{ q_size }}&page={{ page + 1 }}">Next</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      {% for (label, rel, fn) in items %}
+        <a class="tile" href="/pbl0203/image?rel={{ rel | urlencode }}" target="_blank" rel="noopener">
+          <img loading="lazy" src="/pbl0203/thumb?rel={{ rel | urlencode }}" alt="{{ fn }}" />
+          <div class="tile-meta">
+            <div class="badge">{{ label }}</div>
+            <div class="fname" title="{{ rel }}">{{ fn }}</div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
